@@ -1,0 +1,26 @@
+# On-Edge Artificial Intelligence
+#### The False Killer Whale (FKW)Detector
+
+## Description of Need
+Underwater sea-gliders often deploy up to two months at a time. Due to power limitations, it is not possible for gliders to transmit the hours audio data they are collecting. However, scientists would like to have some insight on what the glider is hearing before the glider is retreived and data is offloaded. Hence, the AI-based FKW_detector is born, a method of using pattern recognition to vet data for the presence of False Killer Whale whistles in the 4-9kHz range. 
+
+## Product
+The FKW_detector is a self-contained github repository, mostly written in python, designed to run on a Raspberry Pi 5. Under nominal operation, the FKW_detector runs automatically at Raspberry Pi boot time, searches and catalouges new files, transforms a subset of audio into spectrograms, analyzes the spectrograms for FKW whistles, creates a summary, and shutdowns itself (the Raspberry Pi) down. The primary data product produced by the detector is a list of recording start times versus number of whistles; this is designed for transmission over the gliders radio to home-base. 
+
+## Project Status
+
+### Repository
+The reposistory is currently available on github along with documentation on how to get the system up and running. The code has been tested extensively  Without further work on WISPR integration, the code is complete and documented.
+
+### Raspberry Pi 5 Integration
+The FKW_detector has been tested thoroughly on a Raspberry Pi 5 running bench-top. So far, all of the test have been perfect successes. However, due to a limitted number of .dat files available, all testing has been done on less that 15 minutes of audio data. The Raspberry Pi's power consumption and data processing speed have been measured. The Pi takes approximately 3 minutes to analyze 10 minutes of audio data. The Pi uses close to 1 Watt-Hour to analyze 60 minutes of data. 
+
+### Raspberry Pi / WISPR 3 Integration
+So far nothing has been done to get the Raspberry Pi talking to the WISPR3. This is the biggest 'next step' in the project. 
+
+### Final Integration
+This is the final step in the project and involves creating mounts, power cables, and data lines so that the Raspberry Pi can be seemless a part of the passive acoustics recording chain. 
+
+### Model Training
+Due to the flexible nature of the ultralytics YOLO library, it is very easy to costum trained AI models. Right now, the model being used in the detector was trained on about 300 human annotated images. We do not feel that this will be the final model deployed on missions, but is more of a stand in. So far, no more than 300 annotations have been made, but in the future we would like to create a model using upwards of 10,000 annotations. This number may not be achievable, but we can certainly created more than 300. 
+
